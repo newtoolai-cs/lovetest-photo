@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Love Tester</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg: #f3e5f5;
+  --accent: #7b1fa2;
+  --accent2: #ab47bc;
+  --text: #4a148c;
+  --light: #e1bee7;
+  --white: #fdf6ff;
+  --heart: #d32f2f;
+  --heart2: #b71c1c;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 390px;
+  height: 100vh;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.app::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  pointer-events: none;
+}
+.app::after {
+  content: '';
+  position: absolute;
+  top: -30px; right: -50px;
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  pointer-events: none;
+}
+
+/* HEADER */
+.header {
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.logo .love { color: var(--accent2); }
+.logo .tester { color: var(--accent); }
+.logo .heart-dot {
+  display: inline-block;
+  color: var(--heart);
+  font-size: 36px;
+  margin-left: 3px;
+  animation: pulse-logo 2s ease-in-out infinite;
+}
+@keyframes pulse-logo {
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0 10px;
+  opacity: 0.85;
+}
+
+/* FORM SCREEN */
+#screen-form {
+  width: 100%;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.photos-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.photo-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.photo-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* hidden file input */
+.photo-group input[type="file"] {
+  display: none;
+}
+
+/* clickable upload zone */
+.photo-upload {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2.5px dashed #ce93d8;
+  border-radius: 16px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.photo-upload:active {
+  box-shadow: 0 0 0 3px rgba(171,71,188,0.18);
+}
+.photo-upload.has-photo {
+  border-style: solid;
+  border-color: var(--accent2);
+}
+
+.photo-upload img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0; left: 0;
+  border-radius: 13px;
+}
+
+.upload-icon {
+  font-size: 32px;
+  color: #ce93d8;
+  line-height: 1;
+}
+.upload-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ce93d8;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  padding: 0 6px;
+}
+
+.plus-sign {
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 22px;
+}
+
+.btn-start {
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  border: none;
+  border-radius: 10px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(123,31,162,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+  margin-top: 16px;
+}
+.btn-start:active { transform: scale(0.97); }
+
+/* RESULT SCREEN */
+#screen-result {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 100vh;
+  padding: 0 20px;
+}
+
+/* two small photos in result */
+.result-photos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.result-photo {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent2);
+  box-shadow: 0 2px 10px rgba(123,31,162,0.2);
+}
+.result-photo-placeholder {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--light);
+  border: 3px solid var(--accent2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+.result-heart-icon {
+  font-size: 28px;
+  color: var(--heart);
+  animation: pulse-logo 1.2s ease-in-out infinite;
+}
+
+.result-names {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* HEART SVG */
+.heart-wrap {
+  position: relative;
+  width: 260px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+.heart-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 24px rgba(211,47,47,0.4));
+}
+
+.heart-inner {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.heart-pct {
+  font-family: 'Pacifico', cursive;
+  font-size: 52px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  line-height: 1;
+}
+
+.heart-pair {
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.result-msg {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  padding: 0 10px;
+  min-height: 26px;
+}
+
+.btn-retry {
+  width: 100%;
+  height: 48px;
+  background: var(--white);
+  border: 2px solid #ce93d8;
+  border-radius: 10px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  letter-spacing: 1px;
+  -webkit-appearance: none;
+}
+
+@keyframes heartbeat {
+  0%,100%{transform:scale(1);}
+  15%{transform:scale(1.08);}
+  30%{transform:scale(1);}
+  45%{transform:scale(1.05);}
+  60%{transform:scale(1);}
+}
+.heart-svg.beating { animation: heartbeat 0.8s ease-in-out infinite; }
+
+.floaters { position:fixed; top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:0; }
+.fh { position:absolute; bottom:-40px; font-size:18px; opacity:0.15; animation: floatUp linear infinite; }
+@keyframes floatUp {
+  0%{transform:translateY(0) rotate(0deg);opacity:0.15;}
+  100%{transform:translateY(-110vh) rotate(20deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="floaters" id="floaters"></div>
+
+<div class="app">
+  <div class="header">
+    <div class="logo">
+      <span class="love">Love</span><span class="tester">Tester</span><span class="heart-dot">♥</span>
+    </div>
+    <div class="subtitle" id="subtitle-text">Upload two photos and find out<br>how much they match!</div>
+  </div>
+
+  <!-- FORM -->
+  <div id="screen-form">
+    <div class="photos-row">
+
+      <div class="photo-group">
+        <div class="photo-label">1st Photo:</div>
+        <div class="photo-upload" id="zone1" onclick="document.getElementById('file1').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-hint">Tap to upload</div>
+          <img id="preview1" style="display:none">
+        </div>
+        <input type="file" id="file1" accept="image/*" onchange="loadPhoto(1)">
+      </div>
+
+      <div class="plus-sign">+</div>
+
+      <div class="photo-group">
+        <div class="photo-label">2nd Photo:</div>
+        <div class="photo-upload" id="zone2" onclick="document.getElementById('file2').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-hint">Tap to upload</div>
+          <img id="preview2" style="display:none">
+        </div>
+        <input type="file" id="file2" accept="image/*" onchange="loadPhoto(2)">
+      </div>
+
+    </div>
+    <button class="btn-start" onclick="startTest()">START TEST!</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result">
+    <div class="result-photos">
+      <div id="rphoto1" class="result-photo-placeholder">👤</div>
+      <div class="result-heart-icon">♥</div>
+      <div id="rphoto2" class="result-photo-placeholder">👤</div>
+    </div>
+    <div class="result-names" id="result-names"></div>
+    <div class="heart-wrap">
+      <svg class="heart-svg" id="heart-svg" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="stripes1" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)">
+            <rect width="5" height="10" fill="#b71c1c"/>
+            <rect x="5" width="5" height="10" fill="#d32f2f"/>
+          </pattern>
+          <clipPath id="heartClip1">
+            <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"/>
+          </clipPath>
+        </defs>
+        <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"
+          fill="#c62828" opacity="0.4" transform="translate(2,4)"/>
+        <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"
+          fill="url(#stripes1)"/>
+        <path d="M100 170 C100 170 10 110 10 55 C10 25 30 5 60 5 C78 5 92 15 100 28 C108 15 122 5 140 5 C170 5 190 25 190 55 C190 110 100 170 100 170Z"
+          fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+        <rect id="fill-overlay1" x="0" y="185" width="200" height="185" fill="#e53935" clip-path="url(#heartClip1)"/>
+        <ellipse cx="70" cy="45" rx="22" ry="14" fill="rgba(255,255,255,0.15)" transform="rotate(-20,70,45)"/>
+      </svg>
+      <div class="heart-inner">
+        <div class="heart-pair" id="pair-label"></div>
+        <div class="heart-pct" id="pct-label">0%</div>
+      </div>
+    </div>
+    <div class="result-msg" id="result-msg"></div>
+    <button class="btn-retry" onclick="resetTest()">↩ Try Again</button>
+  </div>
+</div>
+
+<script>
+// Floating hearts
+const floaters = document.getElementById('floaters');
+for(let i=0;i<12;i++){
+  const el = document.createElement('div');
+  el.className='fh';
+  el.textContent = Math.random()>0.5 ? '♥' : '♡';
+  el.style.left = Math.random()*100+'%';
+  el.style.animationDuration = (6+Math.random()*8)+'s';
+  el.style.animationDelay = (Math.random()*8)+'s';
+  el.style.fontSize = (12+Math.random()*16)+'px';
+  floaters.appendChild(el);
+}
+
+let photoData = { 1: null, 2: null };
+
+function loadPhoto(n) {
+  const file = document.getElementById('file'+n).files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    photoData[n] = e.target.result;
+    const preview = document.getElementById('preview'+n);
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    const zone = document.getElementById('zone'+n);
+    zone.classList.add('has-photo');
+    // hide icon and hint
+    zone.querySelector('.upload-icon').style.display = 'none';
+    zone.querySelector('.upload-hint').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function calcScore(d1, d2) {
+  // use data length as "seed" for variety
+  const a = d1 ? d1.length : 100;
+  const b = d2 ? d2.length : 100;
+  return ((a * 17 + b * 13) % 71) + 30;
+}
+
+const messages = [
+  [90,"💕 A perfect match! You two are meant for each other!"],
+  [75,"❤️ Great chemistry! Love is in the air!"],
+  [60,"🌸 Good match! Things could blossom beautifully."],
+  [45,"😊 Some potential here. Give it a chance!"],
+  [30,"🤔 It might be complicated, but not impossible!"],
+  [0,"😬 Hmm… maybe just stay friends for now?"]
+];
+
+function startTest() {
+  if (!photoData[1] || !photoData[2]) {
+    alert('Please upload both photos!');
+    return;
+  }
+
+  const score = calcScore(photoData[1], photoData[2]);
+
+  document.getElementById('screen-form').style.display = 'none';
+  document.getElementById('subtitle-text').style.display = 'none';
+
+  const res = document.getElementById('screen-result');
+  res.style.display = 'flex';
+
+  // Show photos in result
+  const rp1 = document.getElementById('rphoto1');
+  const rp2 = document.getElementById('rphoto2');
+
+  rp1.outerHTML = `<img id="rphoto1" class="result-photo" src="${photoData[1]}">`;
+  rp2.outerHTML = `<img id="rphoto2" class="result-photo" src="${photoData[2]}">`;
+
+  document.getElementById('result-names').textContent = '✨ Love Compatibility ✨';
+  document.getElementById('pair-label').textContent = '♥ ♥ ♥';
+
+  // animate
+  let cur = 0;
+  document.getElementById('pct-label').textContent = '0%';
+  document.getElementById('result-msg').textContent = '';
+  const overlay = document.getElementById('fill-overlay1');
+  overlay.setAttribute('y', '185');
+
+  const heart = document.getElementById('heart-svg');
+  heart.classList.add('beating');
+
+  const interval = setInterval(() => {
+    cur++;
+    document.getElementById('pct-label').textContent = cur + '%';
+    const fillY = 185 - (cur / 100) * 185;
+    overlay.setAttribute('y', fillY.toFixed(1));
+    if (cur >= score) {
+      clearInterval(interval);
+      heart.classList.remove('beating');
+      let msg = '';
+      for (const [min, m] of messages) { if (score >= min) { msg = m; break; } }
+      document.getElementById('result-msg').textContent = msg;
+    }
+  }, 30);
+}
+
+function resetTest() {
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-form').style.display = 'flex';
+  document.getElementById('subtitle-text').style.display = 'block';
+
+  photoData = { 1: null, 2: null };
+
+  for (let n of [1, 2]) {
+    const preview = document.getElementById('preview'+n);
+    preview.style.display = 'none';
+    preview.src = '';
+    document.getElementById('file'+n).value = '';
+    const zone = document.getElementById('zone'+n);
+    zone.classList.remove('has-photo');
+    zone.querySelector('.upload-icon').style.display = '';
+    zone.querySelector('.upload-hint').style.display = '';
+  }
+}
+</script>
+</body>
+</html>
